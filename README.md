@@ -1,2 +1,5 @@
-# thom-brucie
-Thom Brucie author website (Lickity Split Web Design)
+# Thom Brucie
+
+Author website for Thom Brucie, built by Lickity Split Web Design.
+
+Preview only. Hidden from search engines until launch.

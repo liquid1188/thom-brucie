@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" id="vp">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Thom Brucie | Novelist, Poet, Teacher</title>
+  <meta name="description" content="Thom Brucie writes novels, stories, and poems about people who go unheard. Books, readings, workshops, and resources for student writers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <style>
+    /* Thom Brucie: a carpenter who writes. The page is his bookshelf.
+       night  = the sky on the Obsidian Mirth cover (hero, contact)
+       pine   = the shelf board and the readings band
+       sheet  = white reading sections
+       red    = carpenter's pencil (marks, links)
+       lead   = body text */
+    :root{
+      --night:#121935; --night-2:#1B2447;
+      --pine:#E2BC82; --pine-dark:#A8733C; --pine-deep:#6E4722;
+      --sheet:#FBFAF6; --chalk:#F4EFE3;
+      --red:#B5301F; --lead:#2B2A28; --soft:#5C5953;
+    }
+    *{box-sizing:border-box;min-width:0}
+    html{scroll-behavior:smooth;scroll-padding-top:1rem}
+    body{margin:0;background:var(--sheet);color:var(--lead);font:400 1.0625rem/1.7 "Literata",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+    img{max-width:100%;height:auto;display:block}
+    h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+    p{margin:0 0 1rem;text-wrap:pretty}
+    a{color:var(--red);text-underline-offset:.2em}
+    a:hover{color:var(--lead)}
+    :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+    .wrap{width:min(1120px,100% - 3rem);margin-inline:auto}
+    .pencil{font-family:"Reenie Beanie",cursive;line-height:1}
+    .grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='80'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.009 0.55' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .55 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+
+    .proposal{background:#000;color:var(--chalk);text-align:center;font-size:.85rem;padding:.4rem 1rem}
+
+    /* ---------- hero: night sky + the shelf ---------- */
+    .hero{background:
+      radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 27% 9%,#cfd6ff 50%,transparent 51%),
+      radial-gradient(1.4px 1.4px at 41% 24%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 58% 12%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 69% 30%,#cfd6ff 50%,transparent 51%),
+      radial-gradient(1px 1px at 83% 8%,#fff 50%,transparent 51%),
+      radial-gradient(1.4px 1.4px at 93% 22%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 6% 38%,#cfd6ff 50%,transparent 51%),
+      radial-gradient(1px 1px at 76% 44%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 35% 41%,#fff 50%,transparent 51%),
+      linear-gradient(var(--night),var(--night-2));
+      color:var(--chalk)}
+    header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem 1.5rem;flex-wrap:wrap;padding-block:1.5rem}
+    .name{font-family:"Young Serif",serif;font-size:1.35rem;color:var(--chalk);text-decoration:none;white-space:nowrap}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1.5rem;flex-wrap:wrap}
+    nav a{color:#C9CCE0;text-decoration:none;font-size:.98rem}
+    nav a:hover{color:#fff;text-decoration:underline}
+    .intro{padding:4.5rem 0 3.2rem}
+    .intro h1{font-size:clamp(2.3rem,5.2vw,4.3rem);max-width:17ch;letter-spacing:-.005em}
+    .intro p{color:#C9CCE0;font-size:1.15rem;margin:1.4rem 0 0;max-width:46ch}
+
+    .case{display:flex}
+    .shelf{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+    .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:end;padding:0 .9rem}
+    .bk{appearance:none;background:none;border:0;padding:0 .9rem;margin:0;cursor:pointer;display:block;transition:transform .22s ease}
+    .bk img{width:100%;max-width:164px;margin-inline:auto;box-shadow:0 0 0 1px rgba(0,0,0,.35),6px 0 14px -4px rgba(0,0,0,.6)}
+    .bk:hover{transform:translateY(-8px)}
+    .bk[aria-pressed=true]{transform:translateY(-16px)}
+    .board{background-color:var(--pine);border-top:9px solid #F0D3A2;box-shadow:inset 0 -5px 0 var(--pine-dark),0 16px 26px -10px rgba(0,0,0,.65);padding:.3rem .9rem .65rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .board span{text-align:center;font-size:1.45rem;color:var(--pine-deep);padding:0 .3rem;white-space:nowrap}
+    .board span.on{color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+    .hint{font-size:1.6rem;color:#C9CCE0;margin:0 0 2.6rem;transform:rotate(-1.5deg);transform-origin:left}
+    .hero-foot{height:3.4rem}
+
+    /* ---------- the book you took down ---------- */
+    .open{padding:3.6rem 0 4.6rem;border-bottom:1px solid #E4DFD2}
+    .book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem 4rem;align-items:start}
+    .js .book[hidden]{display:none}
+    .book + .book{margin-top:3rem}
+    .js .book + .book{margin-top:0}
+    .book h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+    .book .kind{color:var(--soft);margin:.7rem 0 0;font-size:1rem}
+    .book .desc{font-size:1.18rem;line-height:1.6}
+    .book .honor{font-style:italic;color:var(--soft)}
+    .buy{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+    .btn{display:inline-block;padding:.72rem 1.25rem;border:1.5px solid var(--lead);color:var(--lead);background:none;text-decoration:none;font:inherit;font-size:.98rem;cursor:pointer;transition:background .15s,color .15s}
+    .btn:hover{background:var(--lead);color:var(--sheet)}
+    .btn.fill{background:var(--red);border-color:var(--red);color:#fff}
+    .btn.fill:hover{background:var(--lead);border-color:var(--lead)}
+
+    /* ---------- about ---------- */
+    .about{padding:5.5rem 0}
+    .about .lead{font-family:"Young Serif",serif;font-size:clamp(1.7rem,3.3vw,2.7rem);line-height:1.2;max-width:24ch;margin:0}
+    .about .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem 4rem;align-items:start}
+    .about .cols>div:first-child{position:sticky;top:2rem}
+    .who{display:flex;gap:1.1rem;align-items:center;margin-top:2.2rem}
+    .who img{width:108px;height:108px;border-radius:50%;object-fit:cover}
+    .who p{margin:0;font-size:.98rem;color:var(--soft)}
+    .who b{display:block;color:var(--lead);font-family:"Young Serif",serif;font-weight:400;font-size:1.15rem}
+    table{width:100%;border-collapse:collapse;margin-top:2rem;font-size:1rem}
+    caption{text-align:left;font-family:"Young Serif",serif;font-size:1.2rem;padding-bottom:.5rem}
+    th,td{text-align:left;vertical-align:top;padding:.65rem 0;border-top:1px solid #DCD6C7;font-weight:400}
+    th{width:11.5rem;color:var(--soft);padding-right:1rem}
+
+    /* ---------- readings on the pine band ---------- */
+    .readings{background-color:var(--pine);padding:5rem 0;border-top:9px solid #F0D3A2;border-bottom:6px solid var(--pine-dark)}
+    .readings .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 4rem;align-items:start}
+    .readings h2{font-size:clamp(2rem,4vw,3.1rem)}
+    .readings h3{font-size:1.25rem;margin:1.8rem 0 .5rem}
+    .readings p{color:#33261A}
+    .places{list-style:none;margin:0;padding:0;background:rgba(251,250,246,.9);box-shadow:0 10px 22px -12px rgba(60,35,10,.55)}
+    .places li{padding:.85rem 1.2rem;border-top:1px solid #E4DCCB}
+    .places li:first-child{border-top:0;font-family:"Young Serif",serif;font-size:1.2rem}
+    .places b{display:block;font-weight:600}
+    .places span{color:var(--soft);font-size:.96rem}
+
+    /* ---------- students ---------- */
+    .students{padding:5rem 0}
+    .students h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+    .students .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem 4rem;margin-top:1rem}
+    .students h3{font-size:1.15rem;margin:0 0 .5rem}
+    .students ul{margin:0 0 1.6rem;padding-left:1.1rem;columns:2;column-gap:2.4rem;font-size:1rem}
+    .students ul.one{columns:1}
+
+    /* ---------- contact ---------- */
+    .contact{background:linear-gradient(var(--night-2),var(--night));color:var(--chalk);padding:5rem 0}
+    .contact .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem 4rem;align-items:start}
+    .contact h2{font-size:clamp(2rem,4vw,3.1rem)}
+    .contact p{color:#C9CCE0}
+    form{display:grid;gap:1rem}
+    label{display:grid;gap:.35rem;font-size:.95rem;color:#C9CCE0}
+    input,select,textarea{font:inherit;font-size:1rem;padding:.75rem .85rem;border:1px solid #4A5486;background:#0E1430;color:var(--chalk);border-radius:0}
+    textarea{min-height:9rem;resize:vertical}
+    form .btn{justify-self:start}
+    #formnote{margin:0;font-size:.95rem;color:#C9CCE0}
+
+    footer{background:var(--night);color:#9CA2C4;font-size:.92rem;padding:1.6rem 0 2.2rem;border-top:1px solid #2A3360}
+    footer .wrap{display:flex;justify-content:space-between;gap:.8rem 2rem;flex-wrap:wrap}
+    footer a{color:#C9CCE0}
+    .dv{display:none;background:none;border:0;padding:0;font:inherit;color:#C9CCE0;text-decoration:underline;cursor:pointer}
+
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bk,.btn{transition:none}}
+    @media (max-width:860px){
+      .about .cols>div:first-child{position:static}
+      .book,.about .cols,.readings .cols,.students .cols,.contact .cols{grid-template-columns:1fr}
+      .intro{padding:2.6rem 0 2.4rem}
+      .case{flex-direction:column;gap:2.4rem}
+      .hint{margin-bottom:2.2rem}
+      .about,.readings,.students,.contact{padding:3.8rem 0}
+      .dv{display:inline}
+    }
+    @media (max-width:520px){
+      .wrap{width:calc(100% - 2rem)}
+      nav ul{gap:.8rem}
+      nav a{font-size:.9rem}
+      .row,.board{padding-inline:.3rem}
+      .bk{padding:0 .45rem}
+      .board span{font-size:1.25rem}
+      .students ul{columns:1}
+      th{width:7.5rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal">Design preview for Thom Brucie. Not yet live.</div>
+
+  <div class="hero" id="top">
+    <header>
+      <div class="wrap">
+        <a class="name" href="#top">Thom Brucie</a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="#books">Books</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#readings">Readings</a></li>
+            <li><a href="#students">Students</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap intro">
+      <h1>Thom Brucie writes about people who go unheard.</h1>
+      <p>Three novels, a book of stories, and two books of poems, from a writer who is also a carpenter and a teacher.</p>
+    </div>
+
+    <div class="wrap" id="books">
+      <p class="pencil hint">take one down &darr;</p>
+      <div class="case" role="group" aria-label="Books by Thom Brucie">
+        <div class="shelf">
+          <div class="row">
+            <button class="bk" type="button" data-b="obsidian" aria-pressed="true"><img src="img/obsidian-mirth.webp" alt="Obsidian Mirth" width="666" height="1000"></button>
+            <button class="bk" type="button" data-b="slate" aria-pressed="false"><img src="img/children-of-slate.webp" alt="Children of Slate" width="313" height="500"></button>
+            <button class="bk" type="button" data-b="cain" aria-pressed="false"><img src="img/weapons-of-cain.webp" alt="Weapons of Cain" width="328" height="500"></button>
+          </div>
+          <div class="board grain pencil" aria-hidden="true"><span data-l="obsidian" class="on">novel, 2022</span><span data-l="slate">novel, 2018</span><span data-l="cain">novel</span></div>
+        </div>
+        <div class="shelf">
+          <div class="row">
+            <button class="bk" type="button" data-b="waters" aria-pressed="false"><img src="img/still-waters.webp" alt="Still Waters: Five Stories" width="328" height="500"></button>
+            <button class="bk" type="button" data-b="campfire" aria-pressed="false"><img src="img/campfire.webp" alt="Moments Around the Campfire With a Vietnam Vet" width="318" height="500"></button>
+            <button class="bk" type="button" data-b="apprentice" aria-pressed="false"><img src="img/apprentice-lessons.webp" alt="Apprentice Lessons" width="328" height="500"></button>
+          </div>
+          <div class="board grain pencil" aria-hidden="true"><span data-l="waters">stories</span><span data-l="campfire">poems</span><span data-l="apprentice">poems</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-foot"></div>
+  </div>
+
+  <main>
+    <section class="open" aria-live="polite">
+      <div class="wrap">
+        <article class="book" id="b-obsidian">
+          <div><h2>Obsidian Mirth</h2><p class="kind">Novel. En Route Books and Media, 2022.</p></div>
+          <div>
+            <p class="desc">Daniel Reed loves Charlene. Loss and betrayal tangle with the need to forgive, in a novel about how well we know ourselves and how little we know the people closest to us.</p>
+            <div class="buy"><a class="btn fill" href="https://www.amazon.com/dp/1956715452">Buy the paperback</a><a class="btn" href="https://www.amazon.com/Obsidian-Mirth-Thom-Brucie/dp/1956715622/">Hardcover</a><a class="btn" href="https://www.amazon.com/dp/B09YTF1R59/">Kindle</a></div>
+          </div>
+        </article>
+        <article class="book" id="b-slate">
+          <div><h2>Children of Slate</h2><p class="kind">Novel. En Route Books and Media, 2018.</p></div>
+          <div>
+            <p class="desc">A novel carried by its people, a cast of characters who stay with the reader after the last page.</p>
+            <p class="honor">Illumination Award, Bronze Medal, Catholic Fiction.</p>
+            <div class="buy"><a class="btn fill" href="https://www.amazon.com/Children-Slate-Thom-Brucie/dp/0999881477/">Buy the paperback</a><a class="btn" href="https://www.amazon.com/Children-Slate-Thom-Brucie-ebook/dp/B07J55PDPQ/">Kindle</a></div>
+          </div>
+        </article>
+        <article class="book" id="b-cain">
+          <div><h2>Weapons of Cain</h2><p class="kind">Novel.</p></div>
+          <div>
+            <p class="desc">A memory of Vietnam. Lieutenant Joseph Tompsen carries the war home in his body and his mind, in a novel woven with the folklore of the village of Cam Ranh.</p>
+            <div class="buy"><a class="btn fill" href="https://www.amazon.com/Weapons-Cain-Thom-Brucie/dp/0988709414/">Buy the paperback</a><a class="btn" href="https://youtu.be/fblRB_PAzUQ">Watch the trailer</a></div>
+          </div>
+        </article>
+        <article class="book" id="b-waters">
+          <div><h2>Still Waters: Five Stories</h2><p class="kind">Short stories.</p></div>
+          <div>
+            <p class="desc">Five stories of suffering and joy in ordinary lives.</p>
+            <p class="honor">Nominated for Georgia Author of the Year, 2006.</p>
+            <div class="buy"><a class="btn fill" href="https://www.amazon.com/Still-Waters-Stories-Thom-Brucie/dp/0988709406/">Buy the paperback</a><a class="btn" href="https://youtu.be/vFku2VfQ7a0">Watch the trailer</a></div>
+          </div>
+        </article>
+        <article class="book" id="b-campfire">
+          <div><h2>Moments Around the Campfire With a Vietnam Vet</h2><p class="kind">Poems.</p></div>
+          <div>
+            <p class="desc">Narrative poems about the men and women who fought in Vietnam.</p>
+            <p class="honor">&ldquo;The best chapbook of 2010.&rdquo; Irene Koronas, Ibbetson Street Press.</p>
+            <div class="buy"><a class="btn fill" href="https://www.amazon.com/Moments-Around-Campfire-Vietnam-Vet/dp/0988709430">Buy the paperback</a><a class="btn" href="https://youtu.be/pr6LUUWjRTk">Watch the trailer</a></div>
+          </div>
+        </article>
+        <article class="book" id="b-apprentice">
+          <div><h2>Apprentice Lessons</h2><p class="kind">Poems.</p></div>
+          <div>
+            <p class="desc">Poems for the carpenter who taught him the trade, about the dignity of good work and the people who do it.</p>
+            <div class="buy"><a class="btn fill" href="https://www.amazon.com/dp/0988709422">Buy the paperback</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap cols">
+        <div>
+          <p class="lead">The journeyman who taught him carpentry signed his name inside every wall he built.</p>
+          <div class="who">
+            <img src="img/thom-brucie.webp" alt="Thom Brucie" width="229" height="229">
+            <p><b>Thom Brucie</b>Professor of English,<br>South Georgia State College</p>
+          </div>
+        </div>
+        <div>
+          <p>Nobody sees a signature once the wall is closed. Thom writes about that kind of work and the people who do it, the ones whose names stay hidden inside what they built.</p>
+          <p>He teaches English and creative writing at South Georgia State College, gives readings, and leads workshops for writers of every age.</p>
+          <table>
+            <caption>Education</caption>
+            <tr><th scope="row">PhD, creative writing</th><td>Binghamton University, with further study in folklore and American literature</td></tr>
+            <tr><th scope="row">MA</th><td>University of Louisiana at Lafayette, where he studied with Ernest Gaines</td></tr>
+            <tr><th scope="row">BA</th><td>Hobart College</td></tr>
+          </table>
+          <table>
+            <caption>Honors</caption>
+            <tr><th scope="row">Pushcart Prize</th><td>Nominated twice, for &ldquo;The Executor&rdquo; and &ldquo;The Tiger Cage&rdquo;</td></tr>
+            <tr><th scope="row">Ithaca Literary Festival</th><td>First prize for &ldquo;Intrusion of Magic&rdquo;</td></tr>
+            <tr><th scope="row">Illumination Award</th><td>Bronze Medal in Catholic Fiction for <em>Children of Slate</em></td></tr>
+            <tr><th scope="row">Georgia Author of the Year</th><td>Nominated for <em>Still Waters</em>, 2006</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="readings grain" id="readings">
+      <div class="wrap cols">
+        <div>
+          <h2>Bring Thom to your group</h2>
+          <p style="margin-top:1.2rem;font-size:1.12rem">He gives readings and book signings and leads writing workshops for conferences, schools, libraries, book clubs, and writing groups.</p>
+          <h3>Workshops he has taught</h3>
+          <p>Building character-driven plots with Joseph Campbell&rsquo;s hero cycle. The purpose and forms of the scene. Rhetorical training for creative writers. Fiction for young writers.</p>
+          <p style="margin-top:1.6rem"><a class="btn fill" href="#contact">Ask about a date</a></p>
+        </div>
+        <ul class="places">
+          <li>Where he has read and taught</li>
+          <li><b>Catholic Writers Guild</b><span>St. Paul&rsquo;s Catholic Church, Jacksonville, Florida</span></li>
+          <li><b>Red Clay Writers Conference</b><span>Georgia Writers Association, Kennesaw State University</span></li>
+          <li><b>Crossroads Writers Conference and Book Fair</b><span>Macon, Georgia</span></li>
+          <li><b>Lost Keys Literary Festival</b><span>Middle Georgia State University, Macon</span></li>
+          <li><b>Summer Fiction Workshop</b><span>Altama Museum of Art and History, Vidalia, Georgia</span></li>
+          <li><b>An Evening With Thom Brucie</b><span>South Georgia State College, Douglas, Georgia</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="students" id="students">
+      <div class="wrap">
+        <h2>For student writers</h2>
+        <div class="cols">
+          <div>
+            <p>These journals take work from students. Read each journal&rsquo;s own guidelines before you send anything.</p>
+            <p>Use 12-point type, double-spaced, and make it errorless. Critical work uses MLA format unless the journal asks for something else.</p>
+            <p>In high school? Look at the <a href="https://www.artandwriting.org/">Alliance for Young Artists and Writers</a>.</p>
+          </div>
+          <div>
+            <h3>Creative and literary journals</h3>
+            <ul>
+              <li>The Allegheny Review</li><li>Analecta</li><li>bird&rsquo;s thumb</li><li>The Blue Route</li><li>Catfish Creek</li><li>The Dead Mule School of Southern Literature</li><li>Harpur Palate</li><li>Ibbetson Street Press</li><li>Louisiana Review</li><li>The Pacific Review</li><li>Susquehanna Review</li><li>Wilderness House Literary Review</li>
+            </ul>
+            <h3>Critical journals</h3>
+            <ul class="one"><li>Young Scholars in Writing</li><li>The Oswald Review</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap cols">
+        <div>
+          <h2>Write to Thom</h2>
+          <p style="margin-top:1.2rem">Ask about a book, or about a reading, signing, or workshop for your group.</p>
+        </div>
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="THOM-WEB3FORMS-KEY">
+          <input type="hidden" name="subject" value="New message from thombrucie.com">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>What is this about?
+            <select name="topic">
+              <option>A question about a book</option>
+              <option>A reading or book signing</option>
+              <option>A workshop</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" required></textarea></label>
+          <button class="btn fill" type="submit">Send message</button>
+          <p id="formnote" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Thom Brucie</span>
+      <button class="dv" type="button" id="dv">View desktop version</button>
+      <a href="https://lickitysplitweb.com/">Site by Lickity Split Web Design</a>
+    </div>
+  </footer>
+
+  <script>
+  {
+    document.documentElement.classList.add('js');
+    const books=[...document.querySelectorAll('.book')], bks=[...document.querySelectorAll('.bk')], labels=[...document.querySelectorAll('.board span')];
+    const show=id=>{
+      books.forEach(b=>b.hidden=b.id!=='b-'+id);
+      bks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===id));
+      labels.forEach(l=>l.classList.toggle('on',l.dataset.l===id));
+    };
+    bks.forEach(b=>b.addEventListener('click',()=>show(b.dataset.b)));
+    show('obsidian');
+
+    const f=document.querySelector('form');
+    f.addEventListener('submit',e=>{
+      if(f.querySelector('[name=access_key]').value.includes('KEY')){
+        e.preventDefault();
+        document.getElementById('formnote').textContent='This is a preview. The form will deliver messages to Thom once the site goes live.';
+      }
+    });
+
+    const dv=document.getElementById('dv'),vp=document.getElementById('vp'),k='thom-desktop';
+    const get=()=>{try{return localStorage.getItem(k)==='1'}catch(e){return false}};
+    const set=v=>{try{localStorage.setItem(k,v?'1':'0')}catch(e){}};
+    const apply=on=>{vp.setAttribute('content',on?'width=1200':'width=device-width, initial-scale=1');dv.textContent=on?'View mobile version':'View desktop version';dv.style.display=on?'inline':''};
+    if(get())apply(true);
+    dv.addEventListener('click',()=>{const on=!get();set(on);apply(on)});
+  }
+  </script>
+</body>
+</html>
