@@ -18,7 +18,6 @@ Do these before the site goes public.
 - His old page also listed The Albion Review, The Blueshift Journal, Fantasy and Science Fiction, The Junior Writers and Readers' Magazine, The Quaker, Southwestern Review, College Undergraduate Poetry, Mosaic, and LURe. These have not been checked yet.
 
 ## Technical
-- [ ] Remove the "Design preview" bar at the top of index.html.
 - [ ] Remove `<meta name="robots" content="noindex, nofollow">`.
 - [ ] Change the `og:image` and JSON-LD image addresses from liquid1188.github.io/thom-brucie to www.thombrucie.com, and add a canonical link.
 - [ ] Point the domain at the site and confirm HTTPS.
