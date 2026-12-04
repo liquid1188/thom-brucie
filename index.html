@@ -106,13 +106,14 @@
 
     .case{display:flex;flex-wrap:wrap}
     .shelf{flex:1 1 40%;display:flex;flex-direction:column;justify-content:flex-end}
-    .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;padding:0 .9rem}
-    .bk{position:relative;appearance:none;background:none;border:0;padding:0 .9rem;margin:0;cursor:pointer;display:block;transition:transform .25s ease}
-    .bk::before{content:"";position:absolute;inset:-34% -34% -4%;background:radial-gradient(closest-side,rgba(255,216,150,.5),rgba(255,216,150,.24) 58%,rgba(255,216,150,0));opacity:0;transition:opacity .3s ease;pointer-events:none}
-    .bk img{position:relative;width:100%;max-width:156px;margin-inline:auto;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 13px 9px -9px rgba(0,0,0,.85),7px 0 14px -6px rgba(0,0,0,.6)}
-    .bk:hover{transform:translateY(-6px)}
-    .bk[aria-pressed=true]{transform:translateY(-14px)}
-    .bk[aria-pressed=true]::before{opacity:1}
+    .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;justify-items:center;padding:0 .9rem;column-gap:1.3rem;position:relative;z-index:1}
+    .bk{position:relative;appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;display:flex;justify-content:center;width:100%;max-width:158px;aspect-ratio:2/3;transform-origin:50% 100%;transition:transform .25s ease}
+    .bk .cv{position:relative;display:block;height:100%}
+    .bk img{display:block;height:100%;width:auto;max-width:none;border-radius:1px 3px 3px 1px;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+    .bk .cv::before{content:"";position:absolute;inset:0;border-radius:1px 3px 3px 1px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,0) 2.5%,rgba(0,0,0,.26) 4.5%,rgba(0,0,0,0) 8%,rgba(0,0,0,0) 94%,rgba(0,0,0,.16));pointer-events:none}
+    .bk .cv::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-7px;height:14px;background:radial-gradient(50% 50% at 50% 50%,rgba(52,30,8,.6),rgba(52,30,8,0));pointer-events:none;z-index:-1}
+    .bk:hover{transform:scale(1.03)}
+    .bk[aria-pressed=true]{transform:scale(1.07)}
     .board{background-color:var(--pine);border-top:9px solid var(--pine-light);box-shadow:inset 0 -5px 0 var(--pine-dark),0 16px 26px -10px rgba(0,0,0,.65);padding:.3rem .9rem .65rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
     .board span{text-align:center;font-size:1.45rem;color:var(--pine-deep);padding:0 .3rem;white-space:nowrap}
     .board span.on{color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
@@ -209,7 +210,7 @@
     footer .fine{grid-column:1/-1;display:flex;gap:.5rem 1.6rem;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #2A3360;padding-top:1.1rem;font-size:.86rem}
     .dv{display:none;background:none;border:0;padding:0;font:inherit;color:var(--mist);text-decoration:underline;cursor:pointer}
 
-    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bk,.bk::before,.btn{transition:none}.book.in{animation:none}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bk,.btn{transition:none}.book.in{animation:none}}
 
     @media (max-width:980px){
       nav ul{gap:1.1rem}
@@ -254,7 +255,7 @@
       .wrap{width:calc(100% - 2rem)}
       .hero{padding-bottom:3rem}
       .row,.board{padding-inline:.2rem}
-      .bk{padding:0 .4rem}
+      .row{column-gap:.7rem}
       .board span{font-size:1.2rem}
       .about .three{grid-template-columns:1fr}
       .offer div{grid-template-columns:1fr}
@@ -305,17 +306,17 @@
         <div class="case" data-row="1">
           <div class="shelf">
             <div class="row">
-              <button class="bk" type="button" data-b="obsidian-mirth" aria-pressed="true" aria-controls="panel"><img src="img/obsidian-mirth.webp" alt="Obsidian Mirth, a novel" width="333" height="500"></button>
-              <button class="bk" type="button" data-b="children-of-slate" aria-pressed="false" aria-controls="panel"><img src="img/children-of-slate.webp" alt="Children of Slate, a novel" width="313" height="500"></button>
-              <button class="bk" type="button" data-b="weapons-of-cain" aria-pressed="false" aria-controls="panel"><img src="img/weapons-of-cain.webp" alt="Weapons of Cain, a novel" width="328" height="500"></button>
+              <button class="bk" type="button" data-b="obsidian-mirth" aria-pressed="true" aria-controls="panel"><span class="cv"><img src="img/obsidian-mirth.webp" alt="Obsidian Mirth, a novel" width="333" height="500"></span></button>
+              <button class="bk" type="button" data-b="children-of-slate" aria-pressed="false" aria-controls="panel"><span class="cv"><img src="img/children-of-slate.webp" alt="Children of Slate, a novel" width="313" height="500"></span></button>
+              <button class="bk" type="button" data-b="weapons-of-cain" aria-pressed="false" aria-controls="panel"><span class="cv"><img src="img/weapons-of-cain.webp" alt="Weapons of Cain, a novel" width="328" height="500"></span></button>
             </div>
             <div class="board grain pencil" aria-hidden="true"><span data-l="obsidian-mirth" class="on">novel, 2022</span><span data-l="children-of-slate">novel, 2018</span><span data-l="weapons-of-cain">novel</span></div>
           </div>
           <div class="shelf">
             <div class="row">
-              <button class="bk" type="button" data-b="still-waters" aria-pressed="false" aria-controls="panel"><img src="img/still-waters.webp" alt="Still Waters: Five Stories" width="328" height="500"></button>
-              <button class="bk" type="button" data-b="campfire" aria-pressed="false" aria-controls="panel"><img src="img/campfire.webp" alt="Moments Around the Campfire With a Vietnam Vet, poems" width="318" height="500"></button>
-              <button class="bk" type="button" data-b="apprentice-lessons" aria-pressed="false" aria-controls="panel"><img src="img/apprentice-lessons.webp" alt="Apprentice Lessons, poems" width="328" height="500"></button>
+              <button class="bk" type="button" data-b="still-waters" aria-pressed="false" aria-controls="panel"><span class="cv"><img src="img/still-waters.webp" alt="Still Waters: Five Stories" width="328" height="500"></span></button>
+              <button class="bk" type="button" data-b="campfire" aria-pressed="false" aria-controls="panel"><span class="cv"><img src="img/campfire.webp" alt="Moments Around the Campfire With a Vietnam Vet, poems" width="318" height="500"></span></button>
+              <button class="bk" type="button" data-b="apprentice-lessons" aria-pressed="false" aria-controls="panel"><span class="cv"><img src="img/apprentice-lessons.webp" alt="Apprentice Lessons, poems" width="328" height="500"></span></button>
             </div>
             <div class="board grain pencil" aria-hidden="true"><span data-l="still-waters">stories</span><span data-l="campfire">poems</span><span data-l="apprentice-lessons">poems</span></div>
           </div>
@@ -365,7 +366,10 @@
               <div class="title"><p class="label">Poems</p><h3>Moments Around the Campfire With a Vietnam Vet</h3></div>
               <div class="body">
                 <p class="desc">Narrative poems about the men and women who fought in Vietnam.</p>
-                <p class="honor"><b>Review</b><span>&ldquo;The best chapbook of 2010.&rdquo; Irene Koronas, Ibbetson Street Press</span></p>
+                <figure class="praise">
+                  <blockquote><p>The best chapbook of 2010.</p></blockquote>
+                  <figcaption>&mdash;&nbsp;<cite>Irene Koronas</cite>, Ibbetson Street Press</figcaption>
+                </figure>
                 <div class="buy"><a class="btn fill" href="https://www.amazon.com/Moments-Around-Campfire-Vietnam-Vet/dp/0988709430">Buy the paperback</a><span class="also"><a href="https://youtu.be/pr6LUUWjRTk">Watch the trailer</a></span></div>
               </div>
             </article>
@@ -387,12 +391,17 @@
         <h2 class="label" id="about-h">About Thom</h2>
         <div class="top">
           <p class="lead">The journeyman who taught him carpentry signed his name inside every wall he built.</p>
-          <svg class="wall" viewBox="0 0 260 190" role="img" aria-label="Pencil sketch of wall framing with a signature on one stud" fill="none" stroke="#5C5953" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 14h170v12H6zM6 164h170v12H6z"/>
-            <path d="M14 26v138M26 26v138M82 26v138M94 26v138M150 26v138M162 26v138"/>
-            <path stroke="#B5301F" stroke-width="1.5" d="M86 124c4-7 6-12 4-16s-5 3-2 6 6-6 4-11-5 2-3 5 5-8 3-13-5 3-2 5 4-7 2-12"/>
-            <path stroke="#B5301F" stroke-width="1.2" d="M188 92c-30 4-56 6-84 8M104 100l9-6M104 100l10 3"/>
-            <text x="186" y="66" stroke="none">his name,</text><text x="192" y="84" stroke="none">in pencil</text>
+          <svg class="wall" viewBox="0 0 260 170" role="img" aria-label="Pencil sketch of a length of framing lumber with a signature written on it, and a carpenter's pencil beside it" fill="none" stroke="#5C5953" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 40h250v58H5z"/>
+            <path stroke-width="1" opacity=".45" d="M5 51c44-5 82 4 124-1s82-6 126 1M5 88c62-3 112 5 172 2 30-2 50-4 78-2M212 62c10-3 22-3 43 1M5 70c8-2 16-2 24 0"/>
+            <ellipse cx="232" cy="76" rx="8" ry="4.5" stroke-width="1" opacity=".5"/>
+            <circle cx="16" cy="52" r="1.7" fill="#5C5953" stroke="none"/><circle cx="16" cy="86" r="1.7" fill="#5C5953" stroke="none"/>
+            <path stroke="#B5301F" stroke-width="1.8" d="M44 80c1-18 9-27 14-22s-5 27-13 25 12-13 19-12-3 11 2 11 7-9 10-8-1 8 3 8 7-10 10-9 0 9 4 8 6-7 9-6M112 57c-6 9-9 22-5 23s9-14 14-13-2 12 3 11 8-10 12-9-2 8 3 8 8-8 12-7-1 7 4 6 13-7 25-13M50 90c38-6 84-8 132-9"/>
+            <g transform="rotate(-10 204 140)" stroke="#B5301F" stroke-width="1.3">
+              <path d="M162 134h62v11h-62z"/><path d="M224 134l20 5.5-20 5.5"/><path d="M172 134v11" opacity=".6"/>
+              <path d="M237 137.6l7 1.9-7 1.9z" fill="#5C5953" stroke="#5C5953"/>
+            </g>
+            <text x="8" y="140" stroke="none">his name, in pencil</text>
           </svg>
         </div>
         <div class="three">
@@ -402,6 +411,14 @@
             <p>He taught English and creative writing for years, most recently as Professor of English at South Georgia State College. He gives readings and leads workshops for writers of every age.</p>
           </div>
           <div>
+            <h3>Education</h3>
+            <ul class="facts">
+              <li><b>PhD, creative writing</b><span>Binghamton University, with further study in folklore and American literature</span></li>
+              <li><b>MA</b><span>University of Louisiana at Lafayette, where he studied with Ernest Gaines</span></li>
+              <li><b>BA, summa cum laude</b><span>Hobart College</span></li>
+            </ul>
+          </div>
+          <div>
             <h3>Honors</h3>
             <ul class="facts">
               <li class="big"><b>Pushcart Prize</b><span>Nominated twice, for &ldquo;The Executor&rdquo; and &ldquo;The Tiger Cage&rdquo;</span></li>
@@ -409,14 +426,6 @@
               <li><b>American Writing Awards</b><span>Finalist in Inspirational Fiction for <em>Obsidian Mirth</em>, 2022</span></li>
               <li><b>Ithaca Literary Festival</b><span>First prize for &ldquo;Intrusion of Magic&rdquo;</span></li>
               <li><b>Georgia Author of the Year</b><span>Nominated for <em>Still Waters</em>, 2006</span></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Education</h3>
-            <ul class="facts">
-              <li><b>PhD, creative writing</b><span>Binghamton University, with further study in folklore and American literature</span></li>
-              <li><b>MA</b><span>University of Louisiana at Lafayette, where he studied with Ernest Gaines</span></li>
-              <li><b>BA, summa cum laude</b><span>Hobart College</span></li>
             </ul>
           </div>
         </div>
