@@ -6,7 +6,8 @@ Do these before the site goes public.
 - [ ] Web3Forms access key tied to Thom's own email. Replace `THOM-WEB3FORMS-KEY` in index.html, then send a test message.
 - [ ] A larger author photo (at least 1200px wide). The current one is 229px, so it only works as a small print. Photos of Thom reading, teaching, or at a workbench would also be used in About and Events.
 - [ ] Read the book descriptions and the events list once and say if anything is off.
-- [ ] An endorsement or a short excerpt for each book, if he wants them shown.
+- [ ] A short excerpt from each book, and endorsements for the books other than Obsidian Mirth. En Route's page for Obsidian Mirth already has five endorsements and a Prairies Book Review notice. One line from James Likoudis is on the site now. Ask Thom which others to feature.
+- [ ] A few sentences from Thom to open the For Writers section.
 - [ ] GoDaddy login, to move thombrucie.com to Cloudflare and take the hacked site down.
 
 ## Checked on Dec 3, 2026
